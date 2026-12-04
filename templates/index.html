@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizador de Transporte y Asignación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>Modelo de Transporte y Asignación de Recursos</h1>
+            <p>Aplicación web en Python (Flask, NumPy y SciPy) para resolver y comparar métodos de optimización.</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- Pestañas de navegación -->
+        <nav class="pestanas" role="tablist">
+            <button class="pestana activa" data-tab="transporte" type="button">
+                Modelo de Transporte
+            </button>
+            <button class="pestana" data-tab="asignacion" type="button">
+                Modelo de Asignación (Método Húngaro)
+            </button>
+        </nav>
+
+        <!-- SECCIÓN 1: MODELO DE TRANSPORTE -->
+        <section id="tab-transporte" class="panel activo">
+            <div class="tarjeta">
+                <h2>Configuración del Modelo de Transporte</h2>
+                <p class="subtitulo">
+                    Define la cantidad de orígenes y destinos, selecciona el método de resolución e ingresa los costos unitarios, ofertas y demandas.
+                </p>
+
+                <div class="controles-grid">
+                    <div class="campo">
+                        <label for="num-origenes">Orígenes (Filas)</label>
+                        <input type="number" id="num-origenes" min="2" max="8" value="3">
+                    </div>
+                    <div class="campo">
+                        <label for="num-destinos">Destinos (Columnas)</label>
+                        <input type="number" id="num-destinos" min="2" max="8" value="4">
+                    </div>
+                    <div class="campo">
+                        <label for="metodo-transporte">Método de resolución</label>
+                        <select id="metodo-transporte">
+                            <option value="todos">Comparar todos los métodos</option>
+                            <option value="noroeste">Regla de la Esquina Noroeste</option>
+                            <option value="minimo_costo">Método de Mínimo Costo</option>
+                            <option value="vogel">Aproximación de Vogel</option>
+                            <option value="optimo">Solución Óptima (SciPy)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-secundarias">
+                    <button type="button" id="btn-ejemplo-bal" class="btn btn-secundario">
+                        Cargar ejemplo balanceado
+                    </button>
+                    <button type="button" id="btn-ejemplo-desbal" class="btn btn-secundario">
+                        Cargar ejemplo desbalanceado
+                    </button>
+                    <button type="button" id="btn-limpiar-transporte" class="btn btn-fantasma">
+                        Limpiar matriz
+                    </button>
+                </div>
+
+                <form id="form-transporte">
+                    <div class="tabla-scroll">
+                        <table id="tabla-entrada-transporte" class="tabla-matriz"></table>
+                    </div>
+
+                    <div id="indicador-balance" class="indicador-balance"></div>
+
+                    <div id="error-transporte" class="alerta alerta-error oculto"></div>
+
+                    <div class="acciones-principales">
+                        <button type="submit" class="btn btn-primario">
+                            Resolver Modelo de Transporte
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="resultados-transporte" class="resultados-contenedor oculto"></div>
+        </section>
+
+        <!-- SECCIÓN 2: MODELO DE ASIGNACIÓN (MÉTODO HÚNGARO) -->
+        <section id="tab-asignacion" class="panel">
+            <div class="tarjeta">
+                <h2>Modelo de Asignación (Método Húngaro)</h2>
+                <p class="subtitulo">
+                    Asigna cada recurso a una tarea minimizando el costo/tiempo total o maximizando el beneficio.
+                </p>
+
+                <div class="controles-grid">
+                    <div class="campo">
+                        <label for="num-recursos">Recursos (Filas)</label>
+                        <input type="number" id="num-recursos" min="2" max="8" value="4">
+                    </div>
+                    <div class="campo">
+                        <label for="num-tareas">Tareas (Columnas)</label>
+                        <input type="number" id="num-tareas" min="2" max="8" value="4">
+                    </div>
+                    <div class="campo">
+                        <label for="objetivo-asignacion">Objetivo</label>
+                        <select id="objetivo-asignacion">
+                            <option value="minimizar">Minimizar (Costos / Tiempos)</option>
+                            <option value="maximizar">Maximizar (Ganancias / Eficiencia)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="acciones-secundarias">
+                    <button type="button" id="btn-ejemplo-asig" class="btn btn-secundario">
+                        Cargar ejemplo
+                    </button>
+                    <button type="button" id="btn-limpiar-asig" class="btn btn-fantasma">
+                        Limpiar matriz
+                    </button>
+                </div>
+
+                <form id="form-asignacion">
+                    <div class="tabla-scroll">
+                        <table id="tabla-entrada-asignacion" class="tabla-matriz"></table>
+                    </div>
+
+                    <div id="error-asignacion" class="alerta alerta-error oculto"></div>
+
+                    <div class="acciones-principales">
+                        <button type="submit" class="btn btn-primario">
+                            Resolver por Método Húngaro
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="resultados-asignacion" class="resultados-contenedor oculto"></div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Práctica N.º 2 — Investigación de Operaciones | Desarrollado con Python, Flask, NumPy y SciPy</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
